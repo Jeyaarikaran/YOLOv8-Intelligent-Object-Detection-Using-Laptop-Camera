@@ -62,7 +62,7 @@ YOLOv8 is a single-stage, anchor-free detector combining a **C2f** backbone, **P
 ---
 
 ## 5. PROGRAM
-The complete, modular Python implementation is contained in [YOLOv8_Object_Detection.ipynb](../YOLOv8_Object_Detection.ipynb) (22 sequential executable code cells, including an optional static test cell on `samples/sample_vehicle.jpg`) covering environment diagnostics, camera probing, `capture_scene()`, `initialize_yolov8_model()`, `preprocess_and_validate_image()`, `detect_objects()`, `render_custom_detections()`, `create_before_after_comparison()`, `run_scene_experiment()`, analytics charts, final dashboard, interactive `ipywidgets` control panel, optional advanced experiments, validation, and packaging.
+The complete, modular Python implementation is contained in [YOLOv8_Object_Detection.ipynb](../YOLOv8_Object_Detection.ipynb) (23 sequential executable code cells, including interactive `ipywidgets` image upload detection via `detect_uploaded_image()` and an optional static sample test on `samples/sample_vehicle.jpg`) covering environment diagnostics, camera probing, `capture_scene()`, `initialize_yolov8_model()`, `preprocess_and_validate_image()`, `detect_objects()`, `render_custom_detections()`, `create_before_after_comparison()`, `run_scene_experiment()`, analytics charts, final dashboard, interactive `ipywidgets` control panel, optional advanced experiments, validation, and packaging.
 
 ---
 

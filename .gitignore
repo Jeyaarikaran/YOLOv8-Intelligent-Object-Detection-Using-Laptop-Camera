@@ -33,3 +33,6 @@ desktop.ini
 
 # Optional local logs
 *.log
+
+# User test uploads (kept out of git by default)
+uploads/*

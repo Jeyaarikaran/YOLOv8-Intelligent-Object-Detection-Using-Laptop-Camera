@@ -38,6 +38,7 @@ Run cells sequentially from **Section 03** through **Section 12**:
 * **Section 04–06:** Imports packages, loads configuration (`1280x720`, `conf=0.35`, `iou=0.45`, `5s` countdown), and creates all workspace directories.
 * **Section 07:** Probes camera indices `0, 1, 2` and identifies the working laptop camera backend.
 * **Section 08–12:** Downloads/loads `models/yolov8n.pt` once and defines acquisition, detection, rendering, and comparison utilities.
+* **Upload Image & Sample Test (Optional):** Use the **Upload Image** `ipywidgets.FileUpload` widget (or run `detect_uploaded_image("path/to/image.jpg")`) to test YOLOv8 detection on any JPG/PNG image saved cleanly to `uploads/`, plus the sample test on `samples/sample_vehicle.jpg`.
 
 ---
 

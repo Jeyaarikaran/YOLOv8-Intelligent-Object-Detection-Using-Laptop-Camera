@@ -45,7 +45,7 @@ Standalone object detection snippets often overlook critical engineering require
 * **Five-Second Live Notebook Preview:** Throttled `IPython.display` live preview updates (`~10 Hz`) with guaranteed `cap.release()` in a `finally` block.
 * **Single-Load YOLOv8n Engine:** Loads `models/yolov8n.pt` once and reuses it across all scenes, with CUDA timer synchronization and logged CPU fallback on GPU errors.
 * **Zero-Fabrication Discipline:** Every saved original image, annotated frame, comparison chart, and CSV row originates strictly from real notebook execution; zero-detection scenes are handled gracefully without crashes.
-* **Optional Interactive Control Panel:** Built-in `ipywidgets` control panel alongside fully sequential standard notebook cells.
+* **Optional Interactive Control Panel & Image Uploader:** Built-in `ipywidgets` 3-scene control panel plus a `FileUpload` detector supporting both `yolov8n.pt` (80 MS COCO classes) and `yolov8n-oiv7.pt` (600 Open Images V7 classes) for arbitrary uploaded images.
 * **Automated Submission Validation & Packaging:** Verifies image decodability, dimension equality, CSV schemas, confidence ranges `[0, 1]`, and bounding-box limits before copying deliverables into `submission/`.
 
 ---
@@ -156,7 +156,13 @@ VISION-AI-YOLOv8/
 ├── screenshots/
 │   └── final_result.png            (student-captured Jupyter Notebook screenshot)
 ├── samples/
-│   └── sample_vehicle.jpg          (optional non-webcam static sample image for quick detection testing)
+│   ├── sample_vehicle.jpg              (static vehicle sample input image)
+│   ├── sample_vehicle_detected.jpg     (real YOLOv8n COCO annotated output)
+│   ├── sample_vehicle_comparison.png   (side-by-side vehicle comparison figure)
+│   ├── sample_tiger.jpg                (static wildlife sample input image)
+│   ├── sample_tiger_detected.jpg       (real YOLOv8n-OIV7 annotated Tiger output)
+│   └── sample_tiger_comparison.png     (side-by-side tiger comparison figure)
+├── uploads/                        (outputs from interactive ipywidgets image upload detection)
 ├── docs/
 │   ├── ALGORITHM.md
 │   ├── PROJECT_REPORT.md
@@ -228,7 +234,34 @@ Each call to `capture_scene(scene_id, camera_index=0, countdown=5, width=1280, h
 
 ## 16. Before-and-After Result Showcase
 
-> **Execution Notice:** Output images are generated only after running `YOLOv8_Object_Detection.ipynb` with a physical webcam. Once executed, the generated comparison panels will resolve at the following relative paths:
+### Static Sample 01 — Vehicle Detection (`yolov8n.pt`, MS COCO 80 Classes)
+Executed with the official `yolov8n.pt` model inside the isolated `vision_ai` Python 3.11 environment (CPU inference: `91.50 ms`, resolution `1024x575`, `conf=0.35`):
+
+| Input Image | YOLOv8n Detected Output |
+|---|---|
+| ![Sample Vehicle Input](samples/sample_vehicle.jpg) | ![Sample Vehicle Detected Output](samples/sample_vehicle_detected.jpg) |
+
+![Sample Vehicle Before and After Comparison](samples/sample_vehicle_comparison.png)
+
+| Object_Name | Class_ID | Confidence | Confidence_Percentage | Bounding Box `(X1, Y1, X2, Y2)` | Inference Latency |
+|---|---|---|---|---|---|
+| `car` | `2` | `0.5930` | `59.30%` | `(102.60, 168.51, 718.54, 501.93)` | `91.50 ms` (CPU, cold start) |
+
+### Static Sample 02 — Wildlife Detection (`yolov8n-oiv7.pt`, Open Images V7 600 Classes)
+Because standard MS COCO (`yolov8n.pt`, 80 classes) does not contain a `tiger` class, the notebook's **Upload Image** module optionally supports official Ultralytics `yolov8n-oiv7.pt` (601 Open Images V7 classes, including class `534: Tiger`). Executed at `conf=0.25` (CPU inference: `69.29 ms`, resolution `547x365`):
+
+| Input Image | YOLOv8n-OIV7 Detected Output |
+|---|---|
+| ![Sample Tiger Input](samples/sample_tiger.jpg) | ![Sample Tiger Detected Output](samples/sample_tiger_detected.jpg) |
+
+![Sample Tiger Before and After Comparison](samples/sample_tiger_comparison.png)
+
+| Object_Name | Class_ID | Confidence | Confidence_Percentage | Bounding Box `(X1, Y1, X2, Y2)` | Inference Latency |
+|---|---|---|---|---|---|
+| `Tiger` | `534` | `0.3133` | `31.33%` | `(239.05, 136.22, 492.39, 275.54)` | `69.29 ms` (CPU) |
+
+### Three-Scene Laptop Webcam Experiment (Pending Live Execution)
+> **Execution Notice:** The three mandatory webcam scenes (`Scene 01`, `Scene 02`, `Scene 03`) and the notebook UI screenshot must be executed interactively with your physical laptop camera inside `YOLOv8_Object_Detection.ipynb`. Once executed, their generated outputs will populate:
 > - Scene 01 Comparison: `comparisons/scene_01_comparison.png`
 > - Scene 02 Comparison: `comparisons/scene_02_comparison.png`
 > - Scene 03 Comparison: `comparisons/scene_03_comparison.png`
@@ -248,8 +281,10 @@ After running Sections 14–15, the notebook exports six charts across three vis
 
 ## 18. Actual Performance Results
 
-* **Current Status:** `IMPLEMENTED_NOT_EXECUTED` (live webcam captures and inference benchmarks have not yet been executed by the student in the target `vision_ai` Conda kernel).
-* No synthetic latency, FPS, or confidence numbers are reported here. Execute `YOLOv8_Object_Detection.ipynb` to populate `reports/performance_metrics.csv` and `reports/scene_summary.csv` with measured values.
+* **Sample 01 (`samples/sample_vehicle.jpg`, `yolov8n.pt`):** Real inference completed in `91.50 ms` on CPU (`1024x575` input -> `640` `imgsz`, `1` detection: `car` at `59.30%`).
+* **Sample 02 (`samples/sample_tiger.jpg`, `yolov8n-oiv7.pt`):** Real inference completed in `69.29 ms` on CPU (`547x365` input -> `640` `imgsz`, `conf=0.25`, `1` detection: `Tiger` at `31.33%`).
+* **Three-Scene Webcam Experiment Status:** `IMPLEMENTED_NOT_EXECUTED` (live webcam captures and 3-scene benchmarks have not yet been executed interactively in Jupyter Notebook).
+* Execute `YOLOv8_Object_Detection.ipynb` across Scenes 01–03 to populate `reports/performance_metrics.csv` and `reports/scene_summary.csv` with measured multi-scene telemetry.
 
 ---
 

@@ -1,0 +1,22 @@
+# VISION AI V1.0 — Python Dependencies
+# Recommended Environment: Conda Python 3.11 ("vision_ai")
+# Install with: pip install -r requirements.txt
+#
+# Note on GPU / CUDA Support:
+#   By default, pip installs the standard PyTorch wheel (CPU or default CUDA depending on platform).
+#   For NVIDIA CUDA acceleration on Windows, install PyTorch from https://pytorch.org/get-started/locally/
+#   before or alongside these dependencies. All core project workflows also run on CPU.
+
+ultralytics>=8.2.0
+torch>=2.1.0
+torchvision>=0.16.0
+opencv-python>=4.8.0
+numpy>=1.26.0,<2.3.0
+pandas>=2.0.0
+matplotlib>=3.8.0
+pillow>=10.0.0
+ipywidgets>=8.0.0
+ipython>=8.12.0
+notebook>=7.0.0
+ipykernel>=6.25.0
+nbformat>=5.9.0

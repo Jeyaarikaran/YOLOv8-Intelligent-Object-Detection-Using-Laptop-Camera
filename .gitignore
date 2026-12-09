@@ -1,0 +1,35 @@
+# Byte-compiled / Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Virtual environments & Conda artifacts
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+# Model weights (downloaded automatically on setup)
+models/*.pt
+*.pt
+*.onnx
+*.engine
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+.vscode/
+.idea/
+
+# Optional local logs
+*.log
